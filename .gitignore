@@ -1,0 +1,9 @@
+node_modules
+.next
+.vercel
+.pnpm-store
+tsconfig.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.DS_Store

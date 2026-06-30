@@ -1,0 +1,23 @@
+<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="900" fill="#071021"/>
+  <path d="M0 110C184 236 284 102 448 190C618 281 690 498 872 460C1040 426 1062 211 1400 152V900H0V110Z" fill="url(#a)" opacity=".85"/>
+  <g opacity=".8">
+    <circle cx="320" cy="346" r="8" fill="#54D6CA"/>
+    <circle cx="508" cy="250" r="10" fill="#7AA7FF"/>
+    <circle cx="676" cy="402" r="7" fill="#F2B256"/>
+    <circle cx="830" cy="290" r="9" fill="#B894FF"/>
+    <circle cx="1038" cy="412" r="8" fill="#54D6CA"/>
+    <path d="M320 346L508 250L676 402L830 290L1038 412M508 250L830 290M676 402L1038 412" stroke="#CDE2FF" stroke-width="2" opacity=".55"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="28" fill="#CDE2FF" opacity=".72">
+    <text x="118" y="160">memory[t] = attention(context, recall)</text>
+    <text x="842" y="704">Δ learning = feedback + spacing</text>
+  </g>
+  <defs>
+    <linearGradient id="a" x1="102" y1="159" x2="1034" y2="836" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#275DF5" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#0F9F9A" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#D97706" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+</svg>

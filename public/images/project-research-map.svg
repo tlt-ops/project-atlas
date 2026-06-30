@@ -1,0 +1,18 @@
+<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="900" fill="#F8F9FC"/>
+  <g opacity=".82">
+    <circle cx="700" cy="450" r="82" fill="#275DF5"/>
+    <circle cx="372" cy="260" r="58" fill="#0F9F9A"/>
+    <circle cx="1038" cy="290" r="64" fill="#7C3AED"/>
+    <circle cx="430" cy="660" r="70" fill="#D97706"/>
+    <circle cx="1042" cy="652" r="56" fill="#0F9F9A"/>
+    <path d="M438 293L628 410M773 414L984 322M636 493L486 625M774 490L996 628M430 660L1042 652M372 260L1038 290" stroke="#101624" stroke-width="3" opacity=".32"/>
+  </g>
+  <g fill="#101624" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <text x="578" y="457" font-size="30" fill="#fff">question</text>
+    <text x="262" y="267" font-size="24">method</text>
+    <text x="960" y="299" font-size="24" fill="#fff">evidence</text>
+    <text x="344" y="668" font-size="24" fill="#fff">model</text>
+    <text x="968" y="660" font-size="24">insight</text>
+  </g>
+</svg>

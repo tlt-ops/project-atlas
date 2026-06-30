@@ -1,0 +1,13 @@
+<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="900" fill="#08101E"/>
+  <rect x="140" y="150" width="1120" height="600" rx="28" fill="#111A2E" stroke="#293B63" stroke-width="2"/>
+  <rect x="190" y="205" width="280" height="490" rx="18" fill="#F7F9FD"/>
+  <rect x="520" y="205" width="690" height="112" rx="18" fill="#17233B"/>
+  <rect x="520" y="354" width="315" height="341" rx="18" fill="#17233B"/>
+  <rect x="880" y="354" width="330" height="341" rx="18" fill="#17233B"/>
+  <path d="M238 284H418M238 344H390M238 404H424M238 464H360M238 524H410" stroke="#275DF5" stroke-width="14" stroke-linecap="round"/>
+  <path d="M570 262H794M570 430H770M570 494H748M570 558H800M930 430H1128M930 494H1082M930 558H1138" stroke="#CDE2FF" stroke-width="12" stroke-linecap="round" opacity=".78"/>
+  <circle cx="1098" cy="260" r="28" fill="#54D6CA"/>
+  <circle cx="1148" cy="260" r="28" fill="#F2B256"/>
+  <text x="190" y="110" fill="#CDE2FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="30">requirements -> model -> interface -> test</text>
+</svg>

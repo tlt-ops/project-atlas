@@ -1,0 +1,14 @@
+<svg width="900" height="900" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="900" rx="40" fill="#0B1020"/>
+  <path d="M450 142L512 331L710 332L550 449L610 640L450 524L290 640L350 449L190 332L388 331L450 142Z" fill="url(#g)" stroke="#CDE2FF" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="236" y="700" width="428" height="52" rx="26" fill="#CDE2FF" opacity=".85"/>
+  <rect x="300" y="776" width="300" height="28" rx="14" fill="#54D6CA" opacity=".9"/>
+  <text x="450" y="444" text-anchor="middle" fill="#071021" font-size="64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700">TBD</text>
+  <defs>
+    <linearGradient id="g" x1="249" y1="155" x2="656" y2="674" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2B256"/>
+      <stop offset=".45" stop-color="#54D6CA"/>
+      <stop offset="1" stop-color="#7AA7FF"/>
+    </linearGradient>
+  </defs>
+</svg>

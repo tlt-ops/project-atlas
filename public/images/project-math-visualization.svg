@@ -1,0 +1,18 @@
+<svg width="1400" height="900" viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="900" fill="#F7F9FD"/>
+  <path d="M0 0H1400V900H0V0Z" fill="url(#grid)" opacity=".55"/>
+  <path d="M98 620C264 540 324 290 512 330C702 371 684 666 888 615C1048 575 1074 320 1300 294" stroke="#275DF5" stroke-width="10" stroke-linecap="round"/>
+  <path d="M100 720C278 650 426 528 586 548C764 570 821 716 1000 674C1142 641 1208 528 1308 505" stroke="#0F9F9A" stroke-width="6" stroke-linecap="round" opacity=".72"/>
+  <circle cx="512" cy="330" r="22" fill="#275DF5"/>
+  <circle cx="888" cy="615" r="20" fill="#0F9F9A"/>
+  <circle cx="1300" cy="294" r="18" fill="#D97706"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#101624">
+    <text x="100" y="150" font-size="34">visual intuition for abstract structure</text>
+    <text x="958" y="788" font-size="28" opacity=".68">f(x) -> pattern -> insight</text>
+  </g>
+  <defs>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" stroke="#275DF5" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+</svg>
