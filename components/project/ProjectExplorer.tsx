@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { uiText } from "@/content/site";
+import { contentLabel, uiText } from "@/content/site";
 import type { Locale, Project } from "@/content/types";
 import { t } from "@/lib/i18n";
 import { normalizeSearch } from "@/lib/utils";
@@ -43,7 +43,7 @@ export function ProjectExplorer({ projects, locale }: { projects: Project[]; loc
           </button>
           {categories.map((item) => (
             <button className="chip" onClick={() => setCategory(item)} aria-pressed={category === item} key={item} type="button">
-              {item}
+              {contentLabel(item, locale)}
             </button>
           ))}
         </div>

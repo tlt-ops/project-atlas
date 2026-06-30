@@ -4,7 +4,7 @@ import { BriefcaseBusiness, Code2, Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { PageHero } from "@/components/sections/PageHero";
-import { contactContent } from "@/content/contact";
+import { contactContent, getContactValue } from "@/content/contact";
 import type { ContactMethodType } from "@/content/types";
 import { buildMetadata } from "@/lib/metadata";
 import { ensureLocale, t } from "@/lib/i18n";
@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: PageProps) {
                 <AnimatedSection className="case-panel p-5" delay={index * 0.04} key={method.id} variant="slide">
                   <Icon aria-hidden className="text-[var(--accent)]" size={22} />
                   <p className="mt-4 text-sm font-bold text-[var(--accent-2)]">{t(method.label, locale)}</p>
-                  <p className="mt-2 break-words text-base text-[var(--muted-strong)]">{method.value}</p>
+                  <p className="mt-2 break-words text-base text-[var(--muted-strong)]">{getContactValue(method.value, locale)}</p>
                 </AnimatedSection>
               );
             })}

@@ -21,8 +21,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale: localeParam, slug } = await params;
   const locale = ensureLocale(localeParam);
   const item = researchItems.find((entry) => entry.slug === slug);
+  const suffix = locale === "zh" ? "研究" : "Research";
   return {
-    title: item ? `${t(item.title, locale)} | Research` : "Research",
+    title: item ? `${t(item.title, locale)} | ${suffix}` : suffix,
     description: item ? t(item.abstract, locale) : undefined
   };
 }
@@ -53,7 +54,7 @@ export default async function ResearchDetailPage({ params }: PageProps) {
               <p className="text-sm font-bold text-[var(--accent-2)]">{locale === "zh" ? "摘要" : "Abstract"}</p>
               <p className="mt-4 text-base leading-8 text-[var(--muted)]">{t(item.abstract, locale)}</p>
               <div className="mt-6">
-                <TagList tags={[...item.tags, ...tl(item.tools, locale)]} />
+                <TagList locale={locale} tags={[...item.tags, ...tl(item.tools, locale)]} />
               </div>
             </article>
           </div>

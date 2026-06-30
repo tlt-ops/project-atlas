@@ -1,6 +1,6 @@
 import { awards } from "@/content/awards";
 import { chatKnowledgeSources } from "@/content/knowledge";
-import { profile } from "@/content/profile";
+import { getProfileName, profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { researchItems } from "@/content/research";
 import { siteConfig } from "@/content/site";
@@ -8,6 +8,7 @@ import { timelineItems } from "@/content/timeline";
 import type { ChatKnowledgeSource, Locale } from "@/content/types";
 import { t, tl } from "@/lib/i18n";
 import { readChapterManuscript, readPrefaceManuscript } from "@/lib/manuscript";
+import { getNarrativeChapter, getPrefaceContent, type NarrativeChapterKey } from "@/content/narrativeChapters";
 
 export type ChatLink = {
   label: string;
@@ -32,20 +33,22 @@ const unknown = {
 
 const chapterFiles = [
   { id: "manuscript:preface", type: "profile" as const, fileName: "00_PREFACE.md", href: "/" },
-  { id: "manuscript:chapter-01", type: "profile" as const, fileName: "01_SEEING_PATTERNS.md", href: "/about" },
-  { id: "manuscript:chapter-02", type: "project" as const, fileName: "02_BUILDING_SYSTEMS.md", href: "/projects" },
-  { id: "manuscript:chapter-03", type: "research" as const, fileName: "03_MEETING_REALITY.md", href: "/blog" },
-  { id: "manuscript:chapter-04", type: "resume" as const, fileName: "04_LOOKING_FORWARD.md", href: "/resume" }
+  { id: "manuscript:chapter-01", type: "profile" as const, fileName: "01_SEEING_PATTERNS.md", href: "/about", key: "origins" as NarrativeChapterKey },
+  { id: "manuscript:chapter-02", type: "project" as const, fileName: "02_BUILDING_SYSTEMS.md", href: "/projects", key: "buildingSystems" as NarrativeChapterKey },
+  { id: "manuscript:chapter-03", type: "research" as const, fileName: "03_MEETING_REALITY.md", href: "/blog", key: "meetingReality" as NarrativeChapterKey },
+  { id: "manuscript:chapter-04", type: "resume" as const, fileName: "04_LOOKING_FORWARD.md", href: "/resume", key: "lookingForward" as NarrativeChapterKey }
 ];
 
 function manuscriptKnowledgeSources(): ChatKnowledgeSource[] {
   const preface = readPrefaceManuscript();
+  const prefaceZh = getPrefaceContent("zh");
   const chapters = chapterFiles.slice(1).map((chapter) => {
     const manuscript = readChapterManuscript(chapter.fileName);
+    const zhChapter = getNarrativeChapter(chapter.key as NarrativeChapterKey, "zh");
     return {
       id: chapter.id,
       type: chapter.type,
-      title: { en: manuscript.title, zh: manuscript.title },
+      title: { en: manuscript.title, zh: zhChapter.title },
       body: {
         en: [
           manuscript.body.join("\n"),
@@ -53,9 +56,9 @@ function manuscriptKnowledgeSources(): ChatKnowledgeSource[] {
           `${manuscript.nextQuestionTitle}: ${manuscript.nextQuestion.join("\n")}`
         ].join("\n"),
         zh: [
-          manuscript.body.join("\n"),
-          `${manuscript.reflectionTitle}: ${manuscript.reflection.join("\n")}`,
-          `${manuscript.nextQuestionTitle}: ${manuscript.nextQuestion.join("\n")}`
+          zhChapter.body.join("\n"),
+          `${zhChapter.reflectionTitle}: ${zhChapter.reflection.join("\n")}`,
+          `${zhChapter.nextQuestionTitle}: ${zhChapter.nextQuestion.join("\n")}`
         ].join("\n")
       },
       tags: ["manuscript", manuscript.title.toLowerCase(), chapter.href],
@@ -67,8 +70,8 @@ function manuscriptKnowledgeSources(): ChatKnowledgeSource[] {
     {
       id: "manuscript:preface",
       type: "profile",
-      title: { en: preface.title, zh: preface.title },
-      body: { en: preface.body.join("\n"), zh: preface.body.join("\n") },
+      title: { en: preface.title, zh: prefaceZh.title },
+      body: { en: preface.body.join("\n"), zh: prefaceZh.body.join("\n") },
       tags: ["manuscript", "preface", "/"],
       placeholder: false
     },
@@ -95,7 +98,7 @@ function knowledgeSections(locale: Locale) {
     .join("\n");
 
   return [
-    `Name: ${profile.name}`,
+    `Name: ${getProfileName(locale)}`,
     `Core interests: ${tl(profile.interests, locale).join(", ")}`,
     "",
     structuredContent
@@ -114,15 +117,15 @@ function relatedLinks(question: string, answer: string, locale: Locale): ChatLin
   const text = `${question}\n${answer}`.toLowerCase();
   const links: ChatLink[] = [];
   const labels = {
-    preface: locale === "zh" ? "阅读 Preface" : "Read the Preface",
-    chapterOne: locale === "zh" ? "阅读 Chapter I" : "Read Chapter I",
-    chapterTwo: locale === "zh" ? "阅读 Chapter II" : "Read Chapter II",
-    chapterThree: locale === "zh" ? "阅读 Chapter III" : "Read Chapter III",
-    chapterFour: locale === "zh" ? "阅读 Chapter IV" : "Read Chapter IV",
-    projects: locale === "zh" ? "查看 Projects" : "View Projects",
-    research: locale === "zh" ? "查看 Research" : "View Research",
-    resume: locale === "zh" ? "查看 Resume" : "View Resume",
-    contact: locale === "zh" ? "查看 Contact" : "View Contact"
+    preface: locale === "zh" ? "阅读前言" : "Read the Preface",
+    chapterOne: locale === "zh" ? "阅读第一章" : "Read Chapter I",
+    chapterTwo: locale === "zh" ? "阅读第二章" : "Read Chapter II",
+    chapterThree: locale === "zh" ? "阅读第三章" : "Read Chapter III",
+    chapterFour: locale === "zh" ? "阅读第四章" : "Read Chapter IV",
+    projects: locale === "zh" ? "查看项目" : "View Projects",
+    research: locale === "zh" ? "查看研究" : "View Research",
+    resume: locale === "zh" ? "查看简历" : "View Resume",
+    contact: locale === "zh" ? "查看联系页面" : "View Contact"
   };
 
   const add = (item: ChatLink) => {
@@ -199,7 +202,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(navigate|where|find|section|page|website|site|导航|哪里|页面|网站)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "这个网站按阅读顺序组织：Cover、Preface、Chapter I Seeing Patterns、Chapter II Building Systems、Chapter III Meeting Reality、Chapter IV Looking Forward，然后是 Appendix。你可以从首页开始阅读，也可以直接进入 Projects、Research、Resume 或 Contact。"
+        ? "这个网站按阅读顺序组织：封面、前言、第一章《看见模式》、第二章《建造系统》、第三章《面对现实》、第四章《走向未来》，然后是附录。你可以从首页开始完整阅读，也可以直接进入项目、研究、简历或联系页面。"
         : "This website is organized as a reading sequence: Cover, Preface, Chapter I Seeing Patterns, Chapter II Building Systems, Chapter III Meeting Reality, Chapter IV Looking Forward, then the Appendix. Start from the home page if you want the full narrative, or jump directly to Projects, Research, Resume, or Contact."
     );
   }
@@ -215,7 +218,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(desktop pet|digital life|remember|forget|pet)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "Chapter II describes the desktop pet as the moment software stopped feeling like a collection of functions. A small memory feature made the project feel less like a tool and more like a question: what would a digital life require? The chapter says this shifted the work from building features toward designing an experience."
+        ? "第二章把桌面宠物写成一个转折点：软件不再像一组功能，而开始像一个问题。一个很小的记忆功能，让项目从“怎样做得更多”转向“一个数字生命可能需要什么”。这一章强调的不是功能数量，而是体验如何让人暂时忘记自己正在与软件交互。"
         : "Chapter II describes the desktop pet as the moment software stopped feeling like a collection of functions. A small memory feature made the project feel less like a tool and more like a question: what would a digital life require? The chapter says this shifted the work from building features toward designing an experience."
     );
   }
@@ -223,7 +226,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(favorite|favourite|means the most|most meaningful|最喜欢|最重要|最有意义)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "这个网站没有明确说“最喜欢的项目”是哪一个，所以我不能替它下结论。最接近的线索在 Chapter II：desktop pet 是一个转折点，因为它让项目从功能实现转向对体验、记忆和数字生命的思考。"
+        ? "这个网站没有明确说“最喜欢的项目”是哪一个，所以我不能替它下结论。最接近的线索在第二章：桌面宠物是一个转折点，因为它让项目从功能实现转向对体验、记忆和数字生命的思考。"
         : "The website does not name a single favorite project, so I should not choose one for it. The closest clue is in Chapter II: the desktop pet is presented as a turning point because it moved the work from implementing functions toward thinking about experience, memory, and digital life."
     );
   }
@@ -231,7 +234,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(personal project)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "我在这个网站里找不到 Personal Project 的具体内容。当前能确认的是：网站把作品作为证据，而不是故事本身；如果需要具体解释，还需要先把 Personal Project 的真实内容加入网站。"
+        ? "我在这个网站里找不到个人项目的具体内容。当前能确认的是：网站把作品作为证据，而不是故事本身；如果需要具体解释，还需要先把该项目的真实内容加入网站。"
         : "I couldn’t find the specific Personal Project content in this website. What I can confirm is that the site treats projects as evidence rather than the story itself; a specific explanation would need the real Personal Project content to be added first."
     );
   }
@@ -239,7 +242,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(little migratory birds|left-behind|留守|小候鸟|migratory)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "我在网站里没有找到 Little Migratory Birds 这个项目名。最接近的内容在 Chapter III：作者与一群留守儿童交谈时，意识到许多想用技术解决的问题并不只是技术问题，而是人的问题。结论很克制：技术不能替代陪伴，但可以帮助移除障碍、创造机会，让支持更容易被触达。"
+        ? "我在网站里没有找到“小候鸟”这个项目名。最接近的内容在第三章：作者与一群留守儿童交谈时，意识到许多想用技术解决的问题并不只是技术问题，而是人的问题。结论很克制：技术不能替代陪伴，但可以帮助移除障碍、创造机会，让支持更容易被触达。"
         : "I couldn’t find the project title Little Migratory Birds in this website. The closest related material is Chapter III: after speaking with left-behind children, the site reflects that many problems technology hopes to solve are not technical problems alone, but human ones. The lesson is restrained: technology cannot replace companionship, but it can remove barriers, create opportunities, and make support easier to reach."
     );
   }
@@ -247,7 +250,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(why.*math|mathematics|choose mathematics|数学)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "Chapter I explains mathematics as a way of learning where to look before solving. The important lesson was not calculation, but recognizing that one idea can solve a family of problems. That became a habit: search for structure before searching for answers."
+        ? "第一章把数学写成一种“先看向哪里”的训练。重要的并不是计算本身，而是意识到一个想法可以解决一整类问题。这个经验后来变成一种习惯：在寻找答案之前，先寻找结构。"
         : "Chapter I explains mathematics as a way of learning where to look before solving. The important lesson was not calculation, but recognizing that one idea can solve a family of problems. That became a habit: search for structure before searching for answers."
     );
   }
@@ -255,7 +258,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(why.*ai|artificial intelligence|ai|人工智能)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "The site frames AI through patterns and systems rather than hype. Chapter I says algorithms felt familiar because they were patterns that could act. The broader interest is in how mathematical ideas become intelligent systems, and how those systems can help people learn, think, and solve meaningful problems."
+        ? "这个网站并不是从热词理解人工智能，而是从模式和系统理解它。第一章说，算法之所以让人感到熟悉，是因为它们像能够行动的模式。更大的兴趣在于：数学思想如何变成智能系统，而这些系统又如何帮助人学习、思考，并解决有意义的问题。"
         : "The site frames AI through patterns and systems rather than hype. Chapter I says algorithms felt familiar because they were patterns that could act. The broader interest is in how mathematical ideas become intelligent systems, and how those systems can help people learn, think, and solve meaningful problems."
     );
   }
@@ -263,7 +266,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(future|direction|robotics|exploring|未来|方向|机器人|探索)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "Chapter IV says the future field may change: computer science, robotics, or something that does not yet exist. The stable part is the question: how can better systems create more opportunities for people? The website presents that uncertainty as part of research, because research keeps replacing answers with better questions."
+        ? "第四章说，未来的领域可能会改变：计算机科学、机器人学，或某种现在还不存在的方向。稳定的部分是那个问题：更好的系统如何为人创造更多机会？网站把这种不确定视为研究的一部分，因为研究会不断用更好的问题替换原来的答案。"
         : "Chapter IV says the future field may change: computer science, robotics, or something that does not yet exist. The stable part is the question: how can better systems create more opportunities for people? The website presents that uncertainty as part of research, because research keeps replacing answers with better questions."
     );
   }
@@ -271,7 +274,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(research interest|research interests|研究兴趣)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? `${profile.name} 的公开研究兴趣集中在 ${tl(profile.interests, locale).join("、")}。从手稿看，核心问题是：更好的系统如何为人创造更多机会。`
+        ? `${getProfileName(locale)} 的公开研究兴趣集中在 ${tl(profile.interests, locale).join("、")}。从手稿看，核心问题是：更好的系统如何为人创造更多机会。`
         : `${profile.name}'s stated interests are ${tl(profile.interests, locale).join(", ")}. From the manuscript, the core research question is how better systems can create more opportunities for people.`
     );
   }
@@ -324,7 +327,7 @@ function localFallback(question: string, locale: Locale): Omit<ChatAnswer, "sour
   if (/(contact|email|reach|联系|邮箱|电话)/i.test(question)) {
     return withLinks(
       locale === "zh"
-        ? "可以通过 Contact 页面查看网站公开提供的联系方式。如果某项联系方式仍是占位内容，我不会把它当作真实信息。"
+        ? "可以通过联系页面查看网站公开提供的联系方式。如果某项联系方式仍是占位内容，我不会把它当作真实信息。"
         : "Use the Contact page for the public contact options shown on the site. If a contact field is still placeholder-marked, I should not treat it as final public information."
     );
   }
@@ -378,12 +381,16 @@ export async function answerQuestion(question: string, locale: Locale, history: 
   }
 
   const model = process.env.OPENAI_MODEL ?? "gpt-4.1-mini";
+  const languageInstruction =
+    locale === "zh"
+      ? "Answer in natural, restrained Chinese. If the answer cannot be found in the website content, say exactly: \"我在这个网站里找不到这项信息。\""
+      : "Answer in English. If the answer cannot be found in the website content, say exactly: \"I couldn’t find that information in this website.\"";
   const systemPrompt =
     [
       "You are Atlas Assistant, an AI guide for Project Atlas.",
       "You are not a general-purpose chatbot. Help visitors understand the student, projects, research, manuscript, resume, awards, timeline, and navigation of this website.",
       "Answer only from the provided website content. Never invent achievements, scores, schools, contact details, project facts, motivations, or experiences.",
-      "If the answer cannot be found in the website content, say exactly: \"I couldn’t find that information in this website.\"",
+      languageInstruction,
       "If content is marked placeholder-only, be honest that it is not finalized.",
       "Sound calm, thoughtful, curious, honest, and academic. Never use marketing language.",
       "Keep normal answers concise, usually 100–300 words. Provide more detail only when asked."

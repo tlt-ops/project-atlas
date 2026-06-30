@@ -16,7 +16,7 @@ export function ResearchCard({ item, locale }: { item: ResearchItem; locale: Loc
             <span className="chip">{t(item.statusLabel, locale)}</span>
           </div>
           <p className="font-mono text-xs font-bold uppercase text-[var(--accent-2)]">{t(item.subject, locale)} · {t(item.date, locale)}</p>
-          <TagList tags={[...item.tags, ...tl(item.tools, locale)].slice(0, 5)} />
+          <TagList locale={locale} tags={[...item.tags, ...tl(item.tools, locale)].slice(0, 5)} />
         </aside>
         <div>
           <h3 className="text-balance text-3xl font-semibold lg:text-4xl">{t(item.title, locale)}</h3>

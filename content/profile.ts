@@ -1,4 +1,4 @@
-import type { Profile } from "./types";
+import type { Locale, Profile } from "./types";
 import { contactInfo } from "./contact";
 
 export const profile: Profile = {
@@ -33,3 +33,11 @@ export const profile: Profile = {
   },
   contact: contactInfo
 };
+
+export function getProfileName(locale: Locale) {
+  if (locale === "zh" && profile.name === "[YOUR NAME]") {
+    return "[你的姓名]";
+  }
+
+  return profile.name;
+}

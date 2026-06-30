@@ -19,11 +19,11 @@ export const resumeContent: ResumeContent = {
     label: { en: "Download Resume", zh: "下载简历" },
     missingTitle: {
       en: "Resume PDF has not been added yet.",
-      zh: "简历 PDF 尚未添加。"
+      zh: "简历文件尚未添加。"
     },
     missingHelp: {
       en: "Place the final resume at public/resume.pdf when it is ready.",
-      zh: "准备好后，请将最终简历放在 public/resume.pdf。"
+      zh: "准备好后，可在这里显示最终简历文件。"
     }
   },
   profileSummary: {

@@ -33,7 +33,7 @@ export const projectPageContent = {
 
 export const researchPageContent = {
   hero: {
-    eyebrow: { en: "Appendix / Research Notes", zh: "Appendix / 研究笔记" },
+    eyebrow: { en: "Appendix / Research Notes", zh: "附录 / 研究笔记" },
     title: { en: "Appendix: Research Notes", zh: "附录：研究笔记" },
     subtitle: {
       en: "These entries now function as supporting material after the four chapters: questions, methods, and early research directions gathered for verification and future extension.",
@@ -67,7 +67,7 @@ export const researchPageContent = {
 
 export const awardsPageContent = {
   hero: {
-    eyebrow: { en: "Credits / Recognition Record", zh: "Credits / 认可记录" },
+    eyebrow: { en: "Credits / Recognition Record", zh: "鸣谢 / 认可记录" },
     title: { en: "Credits: Recognition", zh: "鸣谢：认可与荣誉" },
     subtitle: {
       en: "Awards no longer serve as the climax of the story. They remain here as a verifiable supporting record after the main chapters.",

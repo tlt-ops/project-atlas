@@ -1,9 +1,10 @@
 import { awards } from "./awards";
-import { contactContent } from "./contact";
-import { profile } from "./profile";
+import { contactContent, getContactValue } from "./contact";
+import { getProfileName, profile } from "./profile";
 import { projects } from "./projects";
 import { researchItems } from "./research";
 import { resumeContent } from "./resume";
+import { contentLabel } from "./site";
 import { timelineItems } from "./timeline";
 import type { ChatKnowledgeSource } from "./types";
 
@@ -14,7 +15,7 @@ export const chatKnowledgeSources: ChatKnowledgeSource[] = [
     title: { en: "Profile overview", zh: "个人概览" },
     body: {
       en: [profile.name, profile.identity.en, profile.narrative.en, profile.shortPositioning.en].join("\n"),
-      zh: [profile.name, profile.identity.zh, profile.narrative.zh, profile.shortPositioning.zh].join("\n")
+      zh: [getProfileName("zh"), profile.identity.zh, profile.narrative.zh, profile.shortPositioning.zh].join("\n")
     },
     tags: ["profile", "identity", "narrative"],
     placeholder: profile.name.includes("[")
@@ -43,7 +44,7 @@ export const chatKnowledgeSources: ChatKnowledgeSource[] = [
       zh: [
         `状态：${project.status}`,
         `时间线：${project.timeline.zh}`,
-        `类别：${project.category.join(", ")}`,
+        `类别：${project.category.map((category) => contentLabel(category, "zh")).join("、")}`,
         `摘要：${project.shortDescription.zh}`,
         `起点：${project.origin.zh}`,
         `动机：${project.motivation.zh}`,
@@ -106,7 +107,7 @@ export const chatKnowledgeSources: ChatKnowledgeSource[] = [
       zh: [
         `机构：${award.organization.zh}`,
         `日期：${award.date.zh}`,
-        `类别：${award.category}`,
+        `类别：${contentLabel(award.category, "zh")}`,
         `描述：${award.description.zh}`,
         `验证：${award.verification.href}`
       ].join("\n")
@@ -128,7 +129,7 @@ export const chatKnowledgeSources: ChatKnowledgeSource[] = [
     title: contactContent.hero.title,
     body: {
       en: contactContent.methods.map((method) => `${method.label.en}: ${method.value}`).join("\n"),
-      zh: contactContent.methods.map((method) => `${method.label.zh}: ${method.value}`).join("\n")
+      zh: contactContent.methods.map((method) => `${method.label.zh}: ${getContactValue(method.value, "zh")}`).join("\n")
     },
     tags: ["contact"],
     placeholder: contactContent.methods.some((method) => method.placeholder)

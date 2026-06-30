@@ -5,6 +5,7 @@ import { ChapterHeader } from "@/components/sections/ChapterHeader";
 import { NarrativeChapter } from "@/components/sections/NarrativeChapter";
 import { Timeline } from "@/components/timeline/Timeline";
 import { getNarrativeChapter } from "@/content/narrativeChapters";
+import { getProfileName } from "@/content/profile";
 import { getResumeMetricValue, resumeContent } from "@/content/resume";
 import { timelineItems } from "@/content/timeline";
 import { buildMetadata } from "@/lib/metadata";
@@ -25,6 +26,7 @@ export default async function ResumePage({ params }: PageProps) {
   const locale = ensureLocale(localeParam);
   const hasResume = resumePdfExists();
   const chapter = getNarrativeChapter("lookingForward", locale);
+  const profileName = getProfileName(locale);
 
   return (
     <div className="route-panel">
@@ -53,7 +55,7 @@ export default async function ResumePage({ params }: PageProps) {
             <div className="relative z-10 grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <p className="text-sm font-bold text-[var(--accent-2)]">{t(resumeContent.profileSummary.label, locale)}</p>
-                <h2 className="mt-4 text-3xl font-semibold">{resumeContent.profileSummary.title}</h2>
+                <h2 className="mt-4 text-3xl font-semibold">{profileName}</h2>
                 <p className="mt-5 text-base leading-8 text-[var(--muted)]">{t(resumeContent.profileSummary.body, locale)}</p>
               </div>
               <div className="flex flex-wrap content-start gap-2">

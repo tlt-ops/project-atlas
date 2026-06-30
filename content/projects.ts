@@ -78,13 +78,13 @@ export const projects: Project[] = [
   {
     slug: "ai-memory-trainer",
     coverImage: "/images/project-ai-memory.svg",
-    title: { en: "AI Memory Trainer", zh: "AI 记忆训练器" },
+    title: { en: "AI Memory Trainer", zh: "人工智能记忆训练器" },
     ...projectNarrativePlaceholders,
     status: "concept",
     category: ["AI", "Social Impact", "Product"],
     shortDescription: {
       en: "A placeholder project exploring how AI can support memory and learning.",
-      zh: "一个探索 AI 如何支持记忆与学习的占位项目。"
+      zh: "一个探索人工智能如何支持记忆与学习的占位项目。"
     },
     longDescription: {
       en: "This entry is intentionally marked as placeholder content. Replace it with the actual problem, users, architecture, evaluation, and impact once the project is real.",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/images/project-ai-memory.svg",
-        alt: { en: "AI Memory Trainer placeholder media", zh: "AI 记忆训练器占位媒体" },
+        alt: { en: "AI Memory Trainer placeholder media", zh: "人工智能记忆训练器占位媒体" },
         caption: { en: "[Add real project media caption]", zh: "[添加真实项目媒体说明]" },
         placeholder: true
       }
@@ -216,7 +216,7 @@ export const projects: Project[] = [
     category: ["Research", "Product", "Design"],
     shortDescription: {
       en: "A placeholder interface for organizing inquiry across math, AI, and school research.",
-      zh: "用于组织数学、AI 与校内研究问题的占位界面。"
+      zh: "用于组织数学、人工智能与校内研究问题的占位界面。"
     },
     longDescription: {
       en: "This can become a real knowledge graph, note system, literature map, or research planning tool.",

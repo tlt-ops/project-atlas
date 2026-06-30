@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-import { profile } from "@/content/profile";
+import { getProfileName } from "@/content/profile";
 import { uiText } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { t } from "@/lib/i18n";
@@ -18,6 +18,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
   const [mounted, setMounted] = useState(false);
   const [forceMotion, setForceMotion] = useState(false);
   const [desktopCanvas, setDesktopCanvas] = useState(false);
+  const profileName = getProfileName(locale);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 900px)");
@@ -52,7 +53,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
             {t(uiText.home.eyebrow, locale)}
           </h1>
           <p className="book-cover-subtitle mx-auto text-pretty text-[var(--muted-strong)]">{t(uiText.home.supporting, locale)}</p>
-          <p className="book-cover-author text-[var(--muted)]">{locale === "zh" ? `作者 ${profile.name}` : `by ${profile.name}`}</p>
+          <p className="book-cover-author text-[var(--muted)]">{locale === "zh" ? `作者 ${profileName}` : `by ${profileName}`}</p>
           <button className="book-cover-enter focus-ring mx-auto" onClick={enterReading} type="button">
             {locale === "zh" ? "进入阅读" : "Enter Reading"}
           </button>

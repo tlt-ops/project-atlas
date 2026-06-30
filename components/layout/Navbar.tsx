@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { navigationItems } from "@/content/navigation";
-import { localeNames, siteConfig, uiText } from "@/content/site";
+import { getSiteName, localeNames, siteConfig, uiText } from "@/content/site";
 import type { Locale, ThemeMode } from "@/content/types";
 import { localizedPath, stripLocale, switchLocalePath, t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -45,6 +45,12 @@ export function Navbar({ locale }: { locale: Locale }) {
   }, [open]);
 
   const active = stripLocale(pathname);
+  const siteName = getSiteName(locale);
+  const navAriaLabel = locale === "zh" ? "主导航" : "Main navigation";
+  const homeAriaLabel = locale === "zh" ? "首页" : "Home";
+  const openMenuLabel = locale === "zh" ? "打开菜单" : "Open menu";
+  const closeMenuLabel = locale === "zh" ? "关闭菜单" : "Close menu";
+  const languageToggleLabel = locale === "zh" ? "切换至英文" : "中文";
 
   const changeLocale = (nextLocale: Locale) => {
     window.localStorage.setItem(siteConfig.localeStorageKey, nextLocale);
@@ -86,11 +92,11 @@ export function Navbar({ locale }: { locale: Locale }) {
             ? "border-[var(--border)] bg-[color-mix(in_srgb,var(--panel-strong)_84%,transparent)] px-3 shadow-lg backdrop-blur-2xl"
             : "border-transparent bg-transparent px-0"
         )}
-        aria-label="Main navigation"
+        aria-label={navAriaLabel}
       >
-        <Link className="group flex items-center gap-3" href={localizedPath(locale, "/")} aria-label="Home">
+        <Link className="group flex items-center gap-3" href={localizedPath(locale, "/")} aria-label={homeAriaLabel}>
           <span className="math-mark transition-transform group-hover:-rotate-6">λ</span>
-          <span className="hidden text-sm font-bold text-[var(--foreground)] sm:block">{siteConfig.name}</span>
+          <span className="hidden text-sm font-bold text-[var(--foreground)] sm:block">{siteName}</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">{navLinks}</div>
@@ -106,7 +112,7 @@ export function Navbar({ locale }: { locale: Locale }) {
                 title={localeNames[item]}
                 type="button"
               >
-                {item.toUpperCase()}
+                {locale === "zh" ? (item === "en" ? "英" : "中") : item.toUpperCase()}
               </button>
             ))}
           </div>
@@ -121,7 +127,7 @@ export function Navbar({ locale }: { locale: Locale }) {
           </button>
         </div>
 
-        <button className="icon-button lg:hidden" onClick={() => setOpen(true)} type="button" aria-label="Open menu">
+        <button className="icon-button lg:hidden" onClick={() => setOpen(true)} type="button" aria-label={openMenuLabel}>
           <Menu aria-hidden size={20} />
         </button>
       </nav>
@@ -138,9 +144,9 @@ export function Navbar({ locale }: { locale: Locale }) {
             <div className="mb-8 flex items-center justify-between">
               <Link className="flex items-center gap-3 font-bold" href={localizedPath(locale, "/")}>
                 <span className="math-mark">λ</span>
-                <span>{siteConfig.name}</span>
+                <span>{siteName}</span>
               </Link>
-              <button className="icon-button" onClick={() => setOpen(false)} type="button" aria-label="Close menu">
+              <button className="icon-button" onClick={() => setOpen(false)} type="button" aria-label={closeMenuLabel}>
                 <X aria-hidden size={20} />
               </button>
             </div>
@@ -158,7 +164,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             <div className="mt-7 grid grid-cols-2 gap-3">
               <button className="rounded-lg border border-[var(--border)] px-4 py-3 font-bold" onClick={() => changeLocale(locale === "en" ? "zh" : "en")} type="button">
                 <Languages className="mr-2 inline" aria-hidden size={17} />
-                {locale === "en" ? "中文" : "English"}
+                {languageToggleLabel}
               </button>
               <button className="rounded-lg border border-[var(--border)] px-4 py-3 font-bold" onClick={() => setMode(nextMode)} type="button">
                 <span className="mr-2 inline-flex align-middle">{themeIcons[mode]}</span>

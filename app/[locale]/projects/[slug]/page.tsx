@@ -7,7 +7,7 @@ import { ChapterHeader } from "@/components/sections/ChapterHeader";
 import { TagList } from "@/components/ui/TagList";
 import { projectPageContent } from "@/content/pages";
 import { projects } from "@/content/projects";
-import { locales, uiText } from "@/content/site";
+import { contentLabel, locales, uiText } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { ensureLocale, localizedPath, t } from "@/lib/i18n";
 
@@ -23,8 +23,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale: localeParam, slug } = await params;
   const locale = ensureLocale(localeParam);
   const project = projects.find((item) => item.slug === slug);
+  const suffix = locale === "zh" ? "项目" : "Projects";
   return {
-    title: project ? `${t(project.title, locale)} | Projects` : "Project",
+    title: project ? `${t(project.title, locale)} | ${suffix}` : suffix,
     description: project ? t(project.shortDescription, locale) : undefined
   };
 }
@@ -49,11 +50,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </ButtonLink>
           <div className="mt-8 grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
             <div>
-              <p className="eyebrow mb-5">{project.category.join(" / ")}</p>
+              <p className="eyebrow mb-5">{project.category.map((item) => contentLabel(item, locale)).join(" / ")}</p>
               <h1 className="page-title">{t(project.title, locale)}</h1>
               <p className="section-copy mt-7">{t(project.longDescription, locale)}</p>
               <div className="mt-7">
-                <TagList tags={project.tags} />
+                <TagList locale={locale} tags={project.tags} />
               </div>
             </div>
             <div className="project-media min-h-[320px]">

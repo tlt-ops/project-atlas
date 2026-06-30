@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { pageMeta, siteConfig } from "@/content/site";
+import { getSiteName, pageMeta, siteConfig } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { t } from "@/lib/i18n";
 
@@ -16,7 +16,7 @@ export function buildMetadata(page: keyof typeof pageMeta, locale: Locale): Meta
     openGraph: {
       title,
       description,
-      siteName: siteConfig.name,
+      siteName: getSiteName(locale),
       locale,
       type: "website",
       url: siteConfig.url

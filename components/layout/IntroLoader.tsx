@@ -13,15 +13,24 @@ const openingCopy: Record<
   {
     ariaLabel: string;
     skip: string;
+    entry: string;
+    titleFirst: string;
+    titleSecond: string;
   }
 > = {
   en: {
     ariaLabel: "Opening sequence. Entry 001. The day it remembered.",
-    skip: "Skip Opening"
+    skip: "Skip Opening",
+    entry: "Entry 001",
+    titleFirst: "The day",
+    titleSecond: "it remembered."
   },
   zh: {
-    ariaLabel: "开场序列。Entry 001. The day it remembered.",
-    skip: "跳过开场"
+    ariaLabel: "开场序列。条目 001。它记住了那一天。",
+    skip: "跳过开场",
+    entry: "条目 001",
+    titleFirst: "它记住了",
+    titleSecond: "那一天"
   }
 };
 
@@ -144,13 +153,13 @@ export function IntroLoader({ locale }: { locale: Locale }) {
                 </defs>
                 <g filter="url(#openingInkDiffusion)">
                   <text className="opening-ink-line opening-ink-entry" x="92" y="126">
-                    Entry 001
+                    {copy.entry}
                   </text>
                   <text className="opening-ink-line opening-ink-title opening-ink-title-first" x="92" y="245">
-                    The day
+                    {copy.titleFirst}
                   </text>
                   <text className="opening-ink-line opening-ink-title opening-ink-title-second" x="92" y="315">
-                    it remembered.
+                    {copy.titleSecond}
                   </text>
                 </g>
               </svg>

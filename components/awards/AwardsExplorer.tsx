@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { uiText } from "@/content/site";
+import { contentLabel, uiText } from "@/content/site";
 import type { Award, Locale } from "@/content/types";
 import { t } from "@/lib/i18n";
 
@@ -21,7 +21,7 @@ export function AwardsExplorer({ awards, locale }: { awards: Award[]; locale: Lo
         </button>
         {categories.map((item) => (
           <button className="chip" onClick={() => setCategory(item)} aria-pressed={category === item} key={item} type="button">
-            {item}
+            {contentLabel(item, locale)}
           </button>
         ))}
       </div>
@@ -33,7 +33,7 @@ export function AwardsExplorer({ awards, locale }: { awards: Award[]; locale: Lo
             </div>
             <div>
               <div className="mb-3 flex flex-wrap gap-2">
-                <span className="chip">{award.category}</span>
+                <span className="chip">{contentLabel(award.category, locale)}</span>
                 {award.placeholder ? <span className="chip">{t(uiText.common.placeholder, locale)}</span> : null}
               </div>
               <h3 className="text-xl font-semibold">{t(award.title, locale)}</h3>

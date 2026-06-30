@@ -126,7 +126,7 @@ export function FloatingChat({ locale }: { locale: Locale }) {
                 </p>
                 <p className="text-xs text-[var(--muted)]">{t(uiText.chat.subtitle, locale)}</p>
               </div>
-              <button className="icon-button h-9 w-9" onClick={() => setOpen(false)} type="button" aria-label="Close chat">
+              <button className="icon-button h-9 w-9" onClick={() => setOpen(false)} type="button" aria-label={locale === "zh" ? "关闭助手" : "Close chat"}>
                 <X aria-hidden size={18} />
               </button>
             </div>

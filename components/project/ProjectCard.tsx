@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { uiText } from "@/content/site";
+import { contentLabel, uiText } from "@/content/site";
 import type { Locale, Project } from "@/content/types";
 import { localizedPath, t } from "@/lib/i18n";
 import { AnimatedCard } from "@/components/ui/AnimatedSection";
@@ -27,7 +27,7 @@ export function ProjectCard({
           <div className="mb-4 flex flex-wrap gap-2">
             {project.featured ? <span className="chip">{locale === "zh" ? "叙事证据" : "Narrative Evidence"}</span> : null}
             {project.placeholder ? <span className="chip">{t(uiText.common.placeholder, locale)}</span> : null}
-            <span className="chip">{project.category[0]}</span>
+            <span className="chip">{contentLabel(project.category[0], locale)}</span>
           </div>
           <h3 className={featured ? "text-balance text-4xl font-semibold leading-tight text-[var(--foreground)] group-hover:text-[var(--accent)]" : "text-2xl font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]"}>
             {t(project.title, locale)}
@@ -48,7 +48,7 @@ export function ProjectCard({
             </div>
           ) : null}
           <div className="mt-5">
-            <TagList tags={project.tags.slice(0, 3)} />
+            <TagList locale={locale} tags={project.tags.slice(0, 3)} />
           </div>
         </div>
       </Link>

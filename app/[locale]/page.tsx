@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { getPrefaceContent } from "@/content/narrativeChapters";
 import type { Locale } from "@/content/types";
 import { buildMetadata } from "@/lib/metadata";
 import { ensureLocale, localizedPath } from "@/lib/i18n";
-import { readPrefaceManuscript } from "@/lib/manuscript";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -51,29 +51,29 @@ const prefaceCopy: Record<
   zh: {
     chapters: [
       {
-        number: "Chapter I",
-        title: "Seeing Patterns",
+        number: "第一章",
+        title: "看见模式",
         description: "问题、兴趣，以及让后续作品得以发生的观察习惯。"
       },
       {
-        number: "Chapter II",
-        title: "Building Systems",
+        number: "第二章",
+        title: "建造系统",
         description: "项目不是展示品，而是把抽象想法变成可使用、可测试、可改进系统的实验。"
       },
       {
-        number: "Chapter III",
-        title: "Meeting Reality",
+        number: "第三章",
+        title: "面对现实",
         description: "研究、限制、反馈，以及当想法遇到证据时所需要的纪律。"
       },
       {
-        number: "Chapter IV",
-        title: "Looking Forward",
+        number: "第四章",
+        title: "走向未来",
         description: "学术画像、未来方向，以及仍然值得继续追问的问题。"
       }
     ],
     beginTitle: "从注意力开始。",
     beginBody: "第一章安静地开始：从那些让后续作品变得可读的模式开始。",
-    beginLabel: "继续阅读 ->"
+    beginLabel: "继续阅读"
   }
 };
 
@@ -86,7 +86,7 @@ export default async function HomePage({ params }: PageProps) {
   const { locale: localeParam } = await params;
   const locale = ensureLocale(localeParam);
   const copy = prefaceCopy[locale];
-  const preface = readPrefaceManuscript();
+  const preface = getPrefaceContent(locale);
 
   return (
     <div className="route-panel">
@@ -95,7 +95,7 @@ export default async function HomePage({ params }: PageProps) {
       <section className="chapter-shell section" aria-labelledby="authors-note-title">
         <div className="container">
           <AnimatedSection className="mx-auto max-w-3xl" variant="fade">
-            <p className="eyebrow mb-8">{locale === "zh" ? "Preface" : "Preface"}</p>
+            <p className="eyebrow mb-8">{locale === "zh" ? "前言" : "Preface"}</p>
             <h2 className="chapter-title" id="authors-note-title">
               {preface.title}
             </h2>
@@ -111,7 +111,7 @@ export default async function HomePage({ params }: PageProps) {
       <section className="section-tight" aria-labelledby="reading-guide-title">
         <div className="container">
           <AnimatedSection className="mx-auto max-w-4xl" variant="fade">
-            <p className="eyebrow mb-8">{locale === "zh" ? "Reading Guide" : "Reading Guide"}</p>
+            <p className="eyebrow mb-8">{locale === "zh" ? "阅读指南" : "Reading Guide"}</p>
             <h2 className="chapter-title" id="reading-guide-title">
               {locale === "zh" ? "如何阅读" : "How To Read This Work"}
             </h2>
@@ -133,7 +133,7 @@ export default async function HomePage({ params }: PageProps) {
       <section className="chapter-shell section-tight" aria-labelledby="begin-reading-title">
         <div className="container">
           <AnimatedSection className="mx-auto max-w-3xl text-center" variant="fade">
-            <p className="eyebrow mb-8 justify-center">{locale === "zh" ? "Begin Reading" : "Begin Reading"}</p>
+            <p className="eyebrow mb-8 justify-center">{locale === "zh" ? "开始阅读" : "Begin Reading"}</p>
             <h2 className="chapter-title mx-auto" id="begin-reading-title">
               {copy.beginTitle}
             </h2>

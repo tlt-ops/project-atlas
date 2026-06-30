@@ -14,7 +14,7 @@ export const siteConfig = {
   title: "[YOUR NAME] | Mathematics, AI, and Computer Science",
   description:
     "A personal academic website for university applications, research presentation, projects, resume, and long-term identity.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://project-atlas-xi-two.vercel.app",
   introSentence: "Where mathematics becomes intelligence.",
   themeStorageKey: "academic-ai-theme",
   localeStorageKey: "academic-ai-locale",
@@ -33,7 +33,7 @@ export const pageMeta: Record<
   home: {
     title: {
       en: "[YOUR NAME] | Student, Builder, Researcher",
-      zh: "[YOUR NAME] | 学生、建造者、研究者"
+      zh: "[你的姓名] | 学生、建造者、研究者"
     },
     description: {
       en: "A cinematic academic archive of projects, research, experiments, and ideas at the intersection of mathematics and AI.",
@@ -41,55 +41,105 @@ export const pageMeta: Record<
     }
   },
   about: {
-    title: { en: "About | [YOUR NAME]", zh: "关于 | [YOUR NAME]" },
+    title: { en: "About | [YOUR NAME]", zh: "关于 | [你的姓名]" },
     description: {
       en: "A narrative profile covering interests, education, programming, mathematics, AI, and future goals.",
       zh: "关于兴趣、教育、编程、数学、人工智能和未来目标的个人叙事。"
     }
   },
   projects: {
-    title: { en: "Projects | [YOUR NAME]", zh: "项目 | [YOUR NAME]" },
+    title: { en: "Projects | [YOUR NAME]", zh: "项目 | [你的姓名]" },
     description: {
       en: "Programming, AI, mathematics, research, product, design, and social impact project placeholders.",
       zh: "编程、人工智能、数学、研究、产品、设计与社会影响项目占位展示。"
     }
   },
   research: {
-    title: { en: "Research | [YOUR NAME]", zh: "研究 | [YOUR NAME]" },
+    title: { en: "Research | [YOUR NAME]", zh: "研究 | [你的姓名]" },
     description: {
       en: "Research directions, IA and EE placeholders, methods, questions, and academic notes.",
       zh: "研究方向、IA 与 EE 占位内容、方法、问题与学术笔记。"
     }
   },
   awards: {
-    title: { en: "Awards | [YOUR NAME]", zh: "奖项 | [YOUR NAME]" },
+    title: { en: "Awards | [YOUR NAME]", zh: "奖项 | [你的姓名]" },
     description: {
       en: "A structured awards and honors page with placeholders for verified achievements.",
       zh: "用于添加真实奖项与荣誉的结构化页面。"
     }
   },
   blog: {
-    title: { en: "Essays & Notes | [YOUR NAME]", zh: "文章与笔记 | [YOUR NAME]" },
+    title: { en: "Essays & Notes | [YOUR NAME]", zh: "文章与笔记 | [你的姓名]" },
     description: {
       en: "A polished coming-soon space for future essays, research notes, and learning reflections.",
       zh: "未来用于发布文章、研究笔记与学习反思的空间。"
     }
   },
   resume: {
-    title: { en: "Resume | [YOUR NAME]", zh: "简历 | [YOUR NAME]" },
+    title: { en: "Resume | [YOUR NAME]", zh: "简历 | [你的姓名]" },
     description: {
       en: "Resume overview, education, skills, projects, research, awards, and PDF placeholder.",
-      zh: "简历概览、教育、技能、项目、研究、奖项与 PDF 占位。"
+      zh: "简历概览、教育、技能、项目、研究、奖项与简历文件占位。"
     }
   },
   contact: {
-    title: { en: "Contact | [YOUR NAME]", zh: "联系 | [YOUR NAME]" },
+    title: { en: "Contact | [YOUR NAME]", zh: "联系 | [你的姓名]" },
     description: {
       en: "Safe public contact options, placeholder social links, and a non-secret contact form.",
       zh: "安全的公开联系方式、社交链接占位与联系表单。"
     }
   }
 };
+
+export function getSiteName(locale: Locale) {
+  if (locale === "zh" && siteConfig.name === "[YOUR NAME]") {
+    return "[你的姓名]";
+  }
+
+  return siteConfig.name;
+}
+
+const localizedContentLabels: Record<string, LocalizedString> = {
+  AI: { en: "AI", zh: "人工智能" },
+  Academic: { en: "Academic", zh: "学术" },
+  academic: { en: "academic", zh: "学术" },
+  analysis: { en: "analysis", zh: "分析" },
+  Competition: { en: "Competition", zh: "竞赛" },
+  "Computer Science": { en: "Computer Science", zh: "计算机科学" },
+  CS: { en: "CS", zh: "计算机科学" },
+  Design: { en: "Design", zh: "设计" },
+  economics: { en: "economics", zh: "经济学" },
+  experiment: { en: "experiment", zh: "实验" },
+  "human-centered": { en: "human-centered", zh: "以人为中心" },
+  IA: { en: "IA", zh: "IA" },
+  IB: { en: "IB", zh: "IB" },
+  interaction: { en: "interaction", zh: "交互" },
+  knowledge: { en: "knowledge", zh: "知识" },
+  learning: { en: "learning", zh: "学习" },
+  Mathematics: { en: "Mathematics", zh: "数学" },
+  math: { en: "math", zh: "数学" },
+  memory: { en: "memory", zh: "记忆" },
+  modeling: { en: "modeling", zh: "建模" },
+  notes: { en: "notes", zh: "笔记" },
+  Other: { en: "Other", zh: "其他" },
+  physics: { en: "physics", zh: "物理" },
+  Product: { en: "Product", zh: "产品" },
+  Programming: { en: "Programming", zh: "编程" },
+  Research: { en: "Research", zh: "研究" },
+  research: { en: "research", zh: "研究" },
+  SAT: { en: "SAT", zh: "SAT" },
+  School: { en: "School", zh: "学校" },
+  "Social Impact": { en: "Social Impact", zh: "社会影响" },
+  systems: { en: "systems", zh: "系统" },
+  TOEFL: { en: "TOEFL", zh: "TOEFL" },
+  Visualization: { en: "Visualization", zh: "可视化" },
+  visualization: { en: "visualization", zh: "可视化" },
+  writing: { en: "writing", zh: "写作" }
+};
+
+export function contentLabel(value: string, locale: Locale) {
+  return localizedContentLabels[value]?.[locale] ?? value;
+}
 
 export const uiText = {
   common: {
@@ -143,7 +193,7 @@ export const uiText = {
     researchTitle: { en: "Research Direction", zh: "研究方向" },
     researchSubtitle: {
       en: "A growing archive of questions, methods, and early research directions across mathematics, computing, and human-centered AI.",
-      zh: "一个逐渐展开的问题、方法与早期研究方向档案，连接数学、计算与以人为中心的 AI。"
+      zh: "一个逐渐展开的问题、方法与早期研究方向档案，连接数学、计算与以人为中心的人工智能。"
     },
     chatTitle: { en: "Ask the Site Assistant", zh: "询问网站助手" },
     chatSubtitle: {
@@ -213,7 +263,7 @@ export const uiText = {
         title: { en: "Why Artificial Intelligence", zh: "为什么是人工智能" },
         body: {
           en: "AI is treated here as a research and building discipline, not a buzzword. Add actual experiments, readings, and questions over time.",
-          zh: "这里把 AI 视为研究与建造的学科，而不是流行词。未来可以添加真实实验、阅读与问题。"
+          zh: "这里把人工智能视为研究与建造的学科，而不是流行词。未来可以添加真实实验、阅读与问题。"
         }
       },
       {
@@ -269,11 +319,11 @@ export const uiText = {
   resume: {
     missingPdf: {
       en: "Resume PDF has not been added yet.",
-      zh: "简历 PDF 尚未添加。"
+      zh: "简历文件尚未添加。"
     },
     pdfHelp: {
       en: "Place the final resume at public/resume.pdf when it is ready.",
-      zh: "准备好后，请将最终简历放在 public/resume.pdf。"
+      zh: "准备好后，可在这里显示最终简历文件。"
     },
     skillGroups: {
       en: ["Programming", "Mathematics", "Artificial Intelligence", "Research", "Writing", "Product Thinking"],
@@ -319,11 +369,11 @@ export const uiText = {
   footer: {
     statement: {
       en: "A personal academic archive for computer science, mathematics, AI, and human-centered systems.",
-      zh: "一个关于计算机科学、数学、AI 与以人为中心系统的个人学术档案。"
+      zh: "一个关于计算机科学、数学、人工智能与以人为中心系统的个人学术档案。"
     },
     built: {
       en: "Built with curiosity at the intersection of mathematics and AI.",
-      zh: "以好奇心建造，位于数学与 AI 的交汇处。"
+      zh: "以好奇心建造，位于数学与人工智能的交汇处。"
     }
   }
 };
